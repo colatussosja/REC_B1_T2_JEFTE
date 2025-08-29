@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Produtos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Cadastro de Produtos</h1>
+
+    
+    <form id="form-produtos">
+      <input type="text" name="nome" placeholder="Nome do produto" required />
+      <input type="number" step="0.01" name="preco" placeholder="Preço (R$)" required />
+      <input type="number" name="quantidade" placeholder="Quantidade" required />
+      <input type="date" name="data" required />
+      <button type="submit">Adicionar Produto</button>
+    </form>
+
+    <h2>Total em estoque: R$ <span id="total">0.00</span></h2>
+
+    
+    <table id="tabela-produtos">
+      <tr>
+        <th>Produto</th>
+        <th>Preço</th>
+        <th>Quantidade</th>
+        <th>Data</th>
+      </tr>
+    </table>
+
+    
+    <div class="profile">
+      <img src="/img/1000096617.jpg" alt="Jefte">
+      <p>Jefte</p>
+    </div>
+  </div>
+
+  
+  <script>
+    const produtos = [];
+    const form = document.getElementById('form-produtos');
+    const tabela = document.getElementById('tabela-produtos');
+    const totalEl = document.getElementById('total');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nome = form.nome.value;
+      const preco = parseFloat(form.preco.value);
+      const quantidade = parseInt(form.quantidade.value);
+      const data = form.data.value;
+
+      produtos.push({ nome, preco, quantidade, data });
+
+      tabela.innerHTML = `<tr>
+        <th>Produto</th>
+        <th>Preço</th>
+        <th>Quantidade</th>
+        <th>Data</th>
+      </tr>` + produtos.map(p => `
+        <tr>
+          <td>${p.nome}</td>
+          <td>R$ ${p.preco.toFixed(2)}</td>
+          <td>${p.quantidade}</td>
+          <td>${p.data}</td>
+        </tr>`).join('');
+
+      const total = produtos.reduce((sum, p) => sum + p.preco * p.quantidade, 0);
+      totalEl.textContent = total.toFixed(2);
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>

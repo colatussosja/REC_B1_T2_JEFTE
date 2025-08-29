@@ -1,0 +1,109 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-image: url('/img/paisagem.jpg'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #4b4750; 
+}
+
+.container {
+  max-width: 700px;
+  margin: 50px auto;
+  background: rgba(250, 240, 230, 0.9); 
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+h1, h2 {
+  text-align: center;
+  color: #6b21a8; 
+  margin-bottom: 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+input {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #a66a42; 
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+input:focus {
+  border-color: #c2410c; 
+  box-shadow: 0 0 5px rgba(194,65,12,0.5);
+  outline: none;
+}
+
+button {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: none;
+  background-color: #c2410c;
+  color: #fff8f0; 
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #9a2d00; 
+  transform: translateY(-2px);
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+th, td {
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background-color: #6b21a8; 
+  color: #ffe5d4;
+}
+
+tr:nth-child(even) {
+  background-color: #fdf7f0; 
+}
+
+tr:hover {
+  background-color: #ffd8b5; 
+}
+
+.profile {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.profile img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 4px solid #c2410c; 
+  object-fit: cover;
+}
+
+.profile p {
+  margin-top: 12px;
+  font-weight: 600;
+  color: #6b21a8; 
+}
